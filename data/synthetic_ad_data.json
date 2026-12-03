@@ -1,0 +1,46 @@
+
+{
+  "nodes": [
+    {
+      "id": "alice",
+      "name": "Alice",
+      "type": "user",
+      "privilege": "low"
+    },
+    {
+      "id": "group_a",
+      "name": "Helpdesk Group",
+      "type": "group",
+      "privilege": "low"
+    },
+    {
+      "id": "group_b",
+      "name": "Server Admin Group",
+      "type": "group",
+      "privilege": "high"
+    },
+    {
+      "id": "server_admin",
+      "name": "Server Admin Account",
+      "type": "user",
+      "privilege": "high"
+    }
+  ],
+  "edges": [
+    {
+      "source": "alice",
+      "target": "group_a",
+      "relationship": "member_of"
+    },
+    {
+      "source": "group_a",
+      "target": "group_b",
+      "relationship": "nested_group_membership"
+    },
+    {
+      "source": "group_b",
+      "target": "server_admin",
+      "relationship": "admin_relationship"
+    }
+  ]
+}
